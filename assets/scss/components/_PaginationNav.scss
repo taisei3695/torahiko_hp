@@ -1,0 +1,59 @@
+@use "../mixins/mixins" as *;
+.pagination-nav {
+  display: flex;
+  justify-content: space-between;
+  .pagination-nav__button {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    transition: all 0.3s;
+    @media (any-hover: hover) {
+      &:hover {
+        opacity: 0.6;
+      }
+    }
+    @include media(md) {
+      gap: 1rem;
+    }
+    &.pagination-nav__button--prev {
+      flex-direction: row-reverse;
+      margin-inline-end: auto;
+      @media (any-hover: hover) {
+        &:hover {
+          .pagination-nav__icon {
+            transform: translateX(-5%);
+          }
+        }
+      }
+    }
+    &.pagination-nav__button--next {
+      margin-inline-start: auto;
+      @media (any-hover: hover) {
+        &:hover {
+          .pagination-nav__icon {
+            transform: translateX(5%);
+          }
+        }
+      }
+    }
+
+    .pagination-nav__text {
+      flex-shrink: 0;
+      color: var(--color-black);
+      @include media(md) {
+        font-size: 1.2rem;
+      }
+    }
+
+    .pagination-nav__icon {
+      flex-shrink: 0;
+      width: 4.7rem;
+      height: 4.7rem;
+      transition: all 0.3s;
+      @include media(md) {
+        width: 3.2rem;
+        height: 3.2rem;
+      }
+    }
+  }
+}

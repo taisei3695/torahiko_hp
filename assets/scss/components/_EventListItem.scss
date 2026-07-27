@@ -1,0 +1,76 @@
+@use "../mixins/mixins" as *;
+.event-list-item {
+  .event-list-item__link {
+    display: flex;
+    column-gap: 3.5rem;
+    @media (any-hover: hover) {
+      &:hover {
+        .event-list-item__img img {
+          transform: scale(1.1);
+        }
+        .event-list-item__info {
+          opacity: 0.6;
+        }
+        .event-list-item__title {
+          opacity: 0.6;
+        }
+      }
+    }
+    @include media(md) {
+      column-gap: 1.8rem;
+      align-items: center;
+    }
+  }
+
+  .event-list-item__img {
+    flex-shrink: 0;
+    width: 16rem;
+    height: 16rem;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    object-fit: cover;
+    object-position: center;
+    img {
+      aspect-ratio: 1/1;
+      transition: all 0.3s;
+    }
+    @include media(md) {
+      width: 8rem;
+      height: 8rem;
+    }
+  }
+
+  .event-list-item__info {
+    transition: all 0.3s;
+  }
+
+  .event-list-item__title {
+    display: -webkit-box;
+    margin-block-end: 1.4rem;
+    overflow: hidden; /* はみ出しを隠す */
+    text-overflow: ellipsis; /* 一応入れておく */
+    -webkit-line-clamp: 1; /* 最大2行まで表示 */
+    font-size: 1.8rem;
+    font-weight: 400;
+    line-height: 1.6;
+    transition: all 0.3s;
+    -webkit-box-orient: vertical; /* 縦方向に並べる */
+    @include media(md) {
+      margin-block-end: 1rem;
+      font-size: 1.5rem;
+    }
+  }
+  .event-list-item__description {
+    display: -webkit-box;
+    margin-block-start: 3.2rem;
+    overflow: hidden; /* はみ出しを隠す */
+    text-overflow: ellipsis; /* 一応入れておく */
+    -webkit-line-clamp: 2; /* 最大2行まで表示 */
+    -webkit-box-orient: vertical; /* 縦方向に並べる */
+    @include media(md) {
+      margin-block-start: 0.8rem;
+      -webkit-line-clamp: 1; /* 最大2行まで表示 */
+      font-size: 1.2rem;
+    }
+  }
+}

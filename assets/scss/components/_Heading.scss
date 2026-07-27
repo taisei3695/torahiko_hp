@@ -1,0 +1,33 @@
+@use "../mixins/mixins" as *;
+.heading-h1 {
+  font-size: 2.8rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-black);
+  letter-spacing: 0.1em;
+  @include media(md) {
+    font-size: 2.4rem;
+  }
+}
+
+.heading-h2 {
+  font-size: 2.4rem;
+  font-weight: 300;
+  line-height: 1.2;
+  color: var(--color-black);
+  letter-spacing: 0.1em;
+  @include media(md) {
+    line-height: 1.4;
+  }
+}
+
+.heading-h3 {
+  font-size: 1.8rem;
+  font-weight: 400;
+  // line-height: 1;
+  color: var(--color-black);
+  letter-spacing: 0.1em;
+  @include media(md) {
+    font-size: 1.6rem;
+  }
+}

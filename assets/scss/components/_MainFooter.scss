@@ -1,0 +1,224 @@
+@use "../mixins/mixins" as *;
+
+.footer {
+  position: relative;
+  z-index: 2;
+  padding-block: 10rem 12rem;
+  background-image: url("../images/public/footerBg.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  @include media(md) {
+    padding-block: 5.6rem 8.8rem;
+  }
+  &::after {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    content: "";
+    background-color: #0f00007a;
+  }
+
+  .footer-inner {
+    display: flex;
+    gap: 11.4rem;
+    justify-content: flex-end;
+    max-width: 150rem;
+    min-height: 26.5rem;
+    padding-inline: 12.2rem;
+    margin-inline: auto;
+    color: var(--color-white);
+    @include media(lg) {
+      justify-content: space-between;
+    }
+    @include media(md) {
+      flex-direction: column;
+      row-gap: 3.2rem;
+      align-items: center;
+      justify-content: flex-start;
+      padding-inline: 8.8rem;
+    }
+  }
+
+  .footer-left {
+    width: 100%;
+    max-width: 24rem;
+    @include media(md) {
+      max-width: 100%;
+    }
+  }
+
+  .footer-logo {
+    display: block;
+    width: 100%;
+    max-width: 24rem;
+    height: 6.14rem;
+    transition: all 0.3s;
+    @media (any-hover: hover) {
+      &:hover {
+        opacity: 0.6;
+      }
+    }
+    @include media(md) {
+      max-width: 100%;
+      height: 4.558rem;
+      padding: 1rem;
+      border-bottom: 1px solid var(--color-white);
+    }
+
+    .footer-logo__img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 240/61.4;
+      @include media(md) {
+        max-width: 10rem;
+        margin-inline: auto;
+      }
+    }
+  }
+
+  .footer-sns {
+    display: flex;
+    column-gap: 1.7rem;
+    margin-block-start: 11.4rem;
+    @include media(md) {
+      display: none;
+    }
+    .footer-sns__link {
+      width: 3.8rem;
+      height: 3.8rem;
+      transition: all 0.3s;
+      @media (any-hover: hover) {
+        &:hover {
+          opacity: 0.6;
+        }
+      }
+    }
+  }
+
+  .footer-menu {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 8rem;
+    column-gap: clamp(0rem, 2.1vw, 3.2rem);
+    justify-content: flex-end;
+    min-width: 44rem;
+    @include media(lg) {
+      flex-direction: column;
+      row-gap: 3.2rem;
+      min-width: auto;
+    }
+    .footer-menu__details {
+      min-width: 11.3rem;
+      // max-width: 11.3rem;
+
+      @include media(md) {
+        min-width: 100%;
+        max-width: 100%;
+      }
+      &[open] {
+        .footer-menu__summary .footer-menu__arrow {
+          transform: rotate(180deg);
+        }
+      }
+    }
+
+    .footer-menu__link {
+      display: flex;
+      column-gap: 0.8rem;
+      align-items: center;
+      line-height: 1.5;
+      white-space: nowrap;
+      filter: drop-shadow(
+        0 0 1rem 0 rgba($color: var(--color-black), $alpha: 0.25)
+      );
+      transition: all 0.3s;
+      &.footer-menu__link--fs-12 {
+        font-size: 1.2rem;
+      }
+
+      @media (any-hover: hover) {
+        &:hover {
+          opacity: 0.6;
+        }
+      }
+
+      @include media(md) {
+        font-size: 1.3rem;
+      }
+
+      .footer-menu__icon {
+        width: 1.8rem;
+        height: 1.8rem;
+      }
+
+      .footer-menu__arrow {
+        display: block;
+        width: 0.35rem;
+        height: 0.7rem;
+        margin-inline-start: 0.5rem;
+      }
+
+      &.footer-menu__summary {
+        cursor: pointer;
+        .footer-menu__arrow {
+          width: min-content;
+          min-width: 1.7rem;
+          height: 1.35rem;
+          margin-inline-start: 0.3rem;
+        }
+      }
+    }
+
+    .footer-menu__group {
+      display: flex;
+      flex-direction: column;
+      gap: 2.4rem;
+    }
+
+    // .footer-menu__content {
+    // }
+    // .footer-menu__section {
+    // }
+
+    .footer-menu__title {
+      padding-block: 1rem;
+      margin-block: 1.6rem;
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+    a.footer-menu__title {
+      transition: all 0.3s;
+      @media (any-hover: hover) {
+        &:hover {
+          opacity: 0.6;
+        }
+      }
+    }
+
+    .footer-menu__links {
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+      margin-block: 1.6rem;
+      a {
+        display: block;
+        font-family: var(--font-noto-sans-jp);
+        font-size: 1.3rem;
+        font-weight: 300;
+        line-height: 1;
+        transition: all 0.3s;
+        @media (any-hover: hover) {
+          &:hover {
+            opacity: 0.6;
+          }
+        }
+      }
+    }
+  }
+}

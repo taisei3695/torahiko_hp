@@ -1,0 +1,280 @@
+@use "../mixins/mixins" as *;
+// 虎彦のお菓子にしについて
+.wholesale-about {
+  padding-block: 11rem 10rem;
+  @include media(md) {
+    padding-block: 5.6rem 8.8rem;
+  }
+  .wholesale-about__inner {
+    display: flex;
+    justify-content: space-between;
+    max-width: 116.4rem;
+    padding-inline: 3.2rem;
+    margin-inline: auto;
+    @include media(lg) {
+      flex-direction: column;
+      row-gap: 3.2rem;
+    }
+    @include media(md) {
+      max-width: 114.8rem;
+      padding-inline: 2.4rem;
+    }
+  }
+  .wholesale-about__description {
+    width: 100%;
+    max-width: 50rem;
+    @include media(md) {
+      max-width: 100%;
+    }
+  }
+}
+
+// こだわり製法
+.wholesale-pride {
+  position: relative;
+  z-index: 0;
+  padding-block: 10rem;
+  overflow: hidden;
+  background-color: var(--color-brown-150);
+  @include media(md) {
+    padding-block: 5.6rem 8.8rem;
+  }
+
+  .wholesale-pride__inner {
+    max-width: 116.4rem;
+    padding-inline: 3.2rem;
+    margin-inline: auto;
+    @include media(md) {
+      max-width: 114.8rem;
+      padding-inline: 2.4rem;
+    }
+  }
+
+  .wholesale-pride__body {
+    display: flex;
+    flex-direction: column;
+    row-gap: 4.7rem;
+    margin-block-start: 3.8rem;
+  }
+
+  .wholesale-pride-item {
+    position: relative;
+    display: flex;
+    column-gap: 4rem;
+    align-items: center;
+    padding: 2.4rem 3.2rem;
+    background-color: var(--color-white);
+    border-radius: 1rem;
+    @include media(md) {
+      flex-direction: column;
+      row-gap: 1rem;
+      padding: 3.2rem 2.4rem;
+      padding: 1.8rem;
+    }
+
+    &:not(:last-child)::after {
+      position: absolute;
+      bottom: -2.9rem;
+      left: 50%;
+      display: block;
+      width: 3.1rem;
+      height: 1.1rem;
+      content: "";
+      background-image: url("../images/public/downwardBrownArrow.svg");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      transform: translate(-50%);
+    }
+
+    .wholesale-pride-item__img {
+      flex-shrink: 0;
+      width: 26.6rem;
+      height: 26.6rem;
+      @include media(md) {
+        width: 29.1rem;
+        height: 29.1rem;
+      }
+      img {
+        aspect-ratio: 1/1;
+      }
+    }
+
+    // .wholesale-pride-item__body {
+    // }
+
+    .wholesale-pride-item__number {
+      font-size: 2.8rem;
+      color: var(--color-black);
+      @include media(md) {
+        line-height: 1.4;
+      }
+    }
+
+    .wholesale-pride-item__description {
+      margin-block-start: 3.2rem;
+      @include media(md) {
+        margin-block-start: 1rem;
+      }
+    }
+  }
+
+  .wholesale-pride__decoration {
+    position: absolute;
+    right: 0;
+    bottom: -5.436rem;
+    z-index: -1;
+    width: 28vw;
+    min-width: 18.4589rem;
+    height: auto;
+    opacity: 0.6;
+    @include media(lg) {
+      right: -1.6rem;
+      bottom: -4.752rem;
+    }
+  }
+}
+
+// 虎彦の強み
+.wholesale-strengths {
+  padding-block: 13rem 11rem;
+  @include media(md) {
+    padding-block: 8.8rem;
+  }
+  .wholesale-strengths__inner {
+    max-width: 116.4rem;
+    padding-inline: 3.2rem;
+    margin-inline: auto;
+    @include media(md) {
+      max-width: 114.8rem;
+      padding-inline: 2.4rem;
+    }
+  }
+
+  .wholesale-strengths__heading {
+    font-size: 2.6rem;
+  }
+
+  .wholesale-strengths__body {
+    display: flex;
+    column-gap: 5.6rem;
+    margin-block-start: 4rem;
+    @include media(lg) {
+      flex-direction: column;
+      row-gap: 5.6rem;
+    }
+  }
+
+  .wholesale-strengths-item {
+    display: flex;
+    flex-direction: column;
+    row-gap: 1.6rem;
+    @include media(lg) {
+      max-width: 70rem;
+      margin-inline: auto;
+    }
+
+    .wholesale-strengths-item__img {
+      width: 100%;
+      max-width: 33rem;
+      height: 20.6rem;
+      @include media(lg) {
+        max-width: 100%;
+        height: auto;
+      }
+
+      img {
+        width: 100%;
+        aspect-ratio: 330/206;
+      }
+    }
+
+    .wholesale-strengths-item__heading {
+      font-size: 1.8rem;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+  }
+}
+// バックグラウンドを設定するだけ
+.wholesale-bg-paper {
+  background-image: url("../images/public/bgDrawingPaperWhite.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+// 取扱商品について
+.wholesale-product {
+  padding-block: 11rem;
+
+  .wholesale-product__inner {
+    max-width: 108.3rem;
+    padding-inline: 3.2rem;
+    margin-inline: auto;
+    @include media(md) {
+      padding-inline: 2.4rem;
+    }
+  }
+
+  .wholesale-product__heading {
+    padding-inline: 6.97rem;
+    font-size: 2.6rem;
+    @include media(md) {
+      padding-inline: 0;
+    }
+  }
+
+  .wholesale-product__body {
+    display: flex;
+    justify-content: space-between;
+    // padding-inline: 6.95rem;
+    margin-block-start: 4rem;
+    @include media(lg) {
+      padding-inline: 0;
+    }
+    @include media(md) {
+      flex-direction: column;
+      gap: 3.2rem;
+      max-width: 114.8rem;
+      margin-block-start: 3.2rem;
+    }
+  }
+}
+
+.contact-section {
+  padding-block: 5.6rem 18rem;
+  @include media(md) {
+    padding-block: 0 8.8rem;
+  }
+
+  .contact-section__inner {
+    max-width: 116.4rem;
+    padding-inline: 3.2rem;
+    margin-inline: auto;
+    @include media(md) {
+      max-width: 114.8rem;
+      padding-inline: 2.4rem;
+    }
+  }
+
+  .contact-section__heading {
+    font-size: 2.6rem;
+    line-height: 1;
+    text-align: center;
+    @include media(md) {
+      line-height: 1.6;
+    }
+  }
+
+  .contact-section__button {
+    width: 100%;
+    max-width: 50rem;
+    height: 7.2rem;
+    margin-block-start: 4rem;
+    margin-inline: auto;
+    .gr-btn-text {
+      font-size: 2rem;
+    }
+  }
+}

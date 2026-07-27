@@ -1,0 +1,84 @@
+@use "../mixins/mixins" as *;
+.salon {
+  padding-block: 10rem 16rem;
+  @include media(md) {
+    padding-block: 4rem 10rem;
+  }
+  .salon__inner {
+    display: flex;
+    flex-direction: column;
+    row-gap: 8.8rem;
+    max-width: 94.4rem;
+    padding-inline: 3.2rem;
+    margin-inline: auto;
+    @include media(md) {
+      row-gap: 5.6rem;
+      max-width: 92.8rem;
+      padding-inline: 2.4rem;
+    }
+  }
+  .salon__content {
+    display: flex;
+    flex-direction: column;
+    row-gap: 3.2rem;
+  }
+  .salon__br-button {
+    margin-inline: auto;
+  }
+  .salon__img {
+    width: auto;
+    @include media(md) {
+      margin-inline: -2.4rem;
+    }
+    img {
+      aspect-ratio: 880/320;
+      object-fit: cover;
+    }
+    &.salon__img--sp-square {
+      @include media(md) {
+        aspect-ratio: 1/1;
+      }
+      img {
+        @include media(md) {
+          aspect-ratio: 375/137;
+          aspect-ratio: 1/1;
+        }
+      }
+    }
+  }
+}
+
+.event {
+  padding-block-end: 18rem;
+  @include media(md) {
+    padding-block-end: 8.8rem;
+  }
+  .event__inner {
+    max-width: 102.4rem;
+    padding-inline: 3.2rem;
+    margin-inline: auto;
+    @include media(md) {
+      max-width: 100.8rem;
+      padding-inline: 2.4rem;
+    }
+    .event__heading {
+      margin-block-end: 5.6rem;
+      margin-inline: auto;
+      text-align: center;
+      @include media(md) {
+        margin-block-end: 3.2rem;
+      }
+    }
+
+    .event__gr-button {
+      margin-inline: auto;
+    }
+    .event__bor-button {
+      margin-block: 3.2rem 5.6rem;
+      margin-inline: auto;
+      @include media(md) {
+        margin-block: 3.2rem 4rem;
+      }
+    }
+  }
+}

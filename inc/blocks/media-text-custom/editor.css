@@ -1,0 +1,18 @@
+.media-text-custom {
+  display: flex;
+  gap: 1.5rem;
+}
+.media-text-custom.layout-right {
+  flex-direction: row-reverse;
+}
+.media-text-custom.layout-top {
+  flex-direction: column;
+}
+.media-text-custom__image img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.media-text-custom__content {
+  flex: 1;
+}

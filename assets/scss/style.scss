@@ -1,0 +1,47 @@
+// Live Sass Compilerを使用
+// base
+@use "base/reset";
+@use "base/global";
+
+// function（変数）
+@use "function/variables" as *;
+
+// mixins
+@use "mixins/mixins" as *;
+
+// components（個別に読み込む）
+@use "components/BorderButton";
+@use "components/Breadcrumbs";
+@use "components/EventBlock";
+@use "components/EventCard";
+@use "components/EventListItem";
+@use "components/GradationButton";
+@use "components/Heading";
+@use "components/InfoBox";
+@use "components/InstagramPop";
+// @use "components/KnowledgeContent";
+@use "components/LearnAbout";
+@use "components/MainFooter";
+@use "components/MainHeader";
+@use "components/NewsListItem";
+@use "components/PageHero";
+@use "components/PaginationNav";
+@use "components/ProductCard";
+@use "components/SlideItem";
+@use "components/ProductSlider";
+@use "components/AboutMaterial";
+@use "components/MediaTextCustom";
+
+// pages
+@use "pages/top";
+@use "pages/t-product_category";
+@use "pages/p-about";
+@use "pages/p-anko";
+@use "pages/p-contact";
+@use "pages/p-product-guide";
+@use "pages/p-salon-event";
+@use "pages/p-wholesale";
+@use "pages/a-event";
+@use "pages/a-news";
+@use "pages/s-event";
+@use "pages/s-news";

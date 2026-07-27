@@ -1,0 +1,32 @@
+@use "../mixins/mixins" as *;
+.slide-item {
+  .slide-item__img {
+    // width: 24.8rem;
+    height: auto;
+    aspect-ratio: 1/1;
+  }
+
+  .slide-item__info {
+    margin-block-start: 1.8rem;
+  }
+
+  .slide-item__title {
+    font-family: var(--font-noto-sans-jp);
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  //   .slide-item__price {
+  //   }
+
+  .slide-item__price-value {
+    font-family: var(--font-noto-sans-jp);
+    font-size: 1.8rem;
+  }
+
+  .slide-item__price-tax {
+    font-family: var(--font-noto-sans-jp);
+    font-size: 1.5rem;
+    font-weight: 300;
+  }
+}

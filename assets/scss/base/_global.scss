@@ -1,0 +1,123 @@
+@use "../mixins/mixins" as *;
+@font-face {
+  font-family: "Noto Serif JP";
+  font-style: normal;
+  font-weight: 300;
+  src: url("../fonts/NotoSerifJP/NotoSerifJPLight.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Serif JP";
+  font-style: normal;
+  font-weight: 400;
+  src: url("../fonts/NotoSerifJP/NotoSerifJPRegular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Serif JP";
+  font-style: normal;
+  font-weight: 500;
+  src: url("../fonts/NotoSerifJP/NotoSerifJPMedium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Serif JP";
+  font-style: normal;
+  font-weight: 700;
+  src: url("../fonts/NotoSerifJP/NotoSerifJPBold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans JP";
+  font-style: normal;
+  font-weight: 300;
+  src: url("../fonts/NotoSansJP/NotoSansJPLight.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans JP";
+  font-style: normal;
+  font-weight: 400;
+  src: url("../fonts/NotoSansJP/NotoSansJPRegular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans JP";
+  font-style: normal;
+  font-weight: 500;
+  src: url("../fonts/NotoSansJP/NotoSansJPMedium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans JP";
+  font-style: normal;
+  font-weight: 700;
+  src: url("../fonts/NotoSansJP/NotoSansJPBold.woff2") format("woff2");
+}
+
+html {
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+  @include media(md) {
+    font-size: calc(10 / 375 * 100vw);
+    /*
+      基準：375px幅のときに10pxになるように設定
+      → 10 / 375 * 100 = 2.6666...
+      よって font-size: 2.666vw; でもOK
+    */
+  }
+}
+
+body {
+  font-family: var(--font-noto-serif-jp);
+  font-size: 1.4rem;
+  line-height: 2.2;
+  color: var(--color-black-900);
+  letter-spacing: 0.1em;
+  background: var(--color-white);
+  &.is-fixed {
+    overflow: hidden;
+  }
+}
+
+// * {
+//   font-size: 1.4rem;
+//   line-height: 220.00000000000003%;
+//   color: var(--color-black-900);
+//   letter-spacing: 0.1em;
+// }
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+a {
+  display: block;
+  cursor: pointer;
+}
+
+button {
+  cursor: pointer;
+}
+
+.sp-only {
+  display: none;
+  @include media(md) {
+    display: block;
+  }
+}
+
+.pc-only {
+  @include media(md) {
+    display: none;
+  }
+}
+
+.sp-only-inline {
+  display: none;
+  @include media(md) {
+    display: inline;
+  }
+}

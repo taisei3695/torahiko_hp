@@ -1,0 +1,17 @@
+{
+  "apiVersion": 2,
+  "name": "torahiko-hp/media-text-custom",
+  "title": "カスタムメディア＆テキスト",
+  "category": "media",
+  "icon": "align-pull-left",
+  "description": "PC/SPそれぞれの画像とテキストを組み合わせて配置できるブロック",
+  "attributes": {
+    "imagePc": { "type": "object", "default": null },
+    "imageSp": { "type": "object", "default": null },
+    "layout": { "type": "string", "default": "left" },
+    "content": { "type": "string", "default": "" }
+  },
+  "editorScript": "torahiko-media-text-custom-editor",
+  "style": "torahiko-media-text-custom-style",
+  "render": "file:./render.php"
+}

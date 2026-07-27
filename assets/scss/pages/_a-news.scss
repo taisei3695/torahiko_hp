@@ -1,0 +1,19 @@
+@use "../mixins/mixins" as *;
+.a-news {
+  padding-block: 10rem 18rem;
+  @include media(md) {
+    padding-block: 5.6rem 8.8rem;
+  }
+  .a-news__inner {
+    max-width: 94.4rem;
+    padding-inline: 3.2rem;
+    margin-inline: auto;
+    @include media(md) {
+      max-width: 92.8rem;
+      padding-inline: 2.4rem;
+    }
+  }
+  .a-news__list {
+    margin-block-end: 5.6rem;
+  }
+}

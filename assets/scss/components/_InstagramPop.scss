@@ -1,0 +1,49 @@
+@use "../mixins/mixins" as *;
+.instagram-pop {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  z-index: 10;
+  //   z-index: 10;
+  width: auto;
+  max-width: 25rem;
+  background-color: var(--color-brown-550);
+  border-radius: 0.8rem;
+  opacity: 1;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+  @media (any-hover: hover) {
+    &:hover {
+      opacity: 0.6;
+    }
+  }
+  &.is-hidden {
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .instagram-pop__link {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+    padding: 1rem;
+    @include media(md) {
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+  }
+  .instagram-pop__img {
+    width: 4rem;
+    height: 4rem;
+  }
+  .instagram-pop__text {
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--color-white);
+    @include media(md) {
+      font-size: 1.2rem;
+    }
+  }
+}

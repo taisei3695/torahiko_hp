@@ -1,0 +1,78 @@
+@use "../mixins/mixins" as *;
+.slide-item {
+  cursor: pointer;
+  @media (any-hover: hover) {
+    &:hover {
+      .slide-item__img {
+        img {
+          transform: scale(1.1);
+        }
+      }
+      .slide-item__info {
+        opacity: 0.6;
+      }
+    }
+  }
+
+  &.slide-item--column {
+    @include media(md) {
+      display: flex;
+      gap: 1.8rem;
+      .slide-item__img {
+        max-width: 8rem;
+        height: auto;
+        aspect-ratio: 1/1;
+        overflow: hidden;
+        img {
+          aspect-ratio: 1/1;
+          object-fit: cover;
+          transition: all 0.3s;
+        }
+      }
+    }
+  }
+
+  .slide-item__img {
+    // width: 24.8rem;
+    height: auto;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    img {
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      transition: all 0.3s;
+    }
+  }
+
+  .slide-item__info {
+    margin-block-start: 1.8rem;
+    transition: all 0.3s;
+    @include media(md) {
+      margin-block-start: 1rem;
+    }
+  }
+
+  .slide-item__title {
+    font-family: var(--font-noto-sans-jp);
+    font-weight: 300;
+    line-height: 1.8;
+    @include media(md) {
+      font-size: 1.4rem;
+    }
+  }
+
+  .slide-item__price {
+    font-family: var(--font-noto-sans-jp);
+  }
+
+  .slide-item__price-value {
+    font-family: var(--font-noto-sans-jp);
+    font-size: 1.8rem;
+  }
+
+  .slide-item__price-tax {
+    font-family: var(--font-noto-sans-jp);
+    font-size: 1.5rem;
+    font-weight: 300;
+  }
+}

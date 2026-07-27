@@ -1,0 +1,105 @@
+@use "../mixins/mixins" as *;
+.learn-about {
+  padding-block: 10rem 18rem;
+  @include media(lg) {
+    padding-block: 4rem 8.8rem;
+  }
+
+  .learn-about__inner {
+    display: flex;
+    flex-direction: column;
+    row-gap: 9rem;
+    max-width: 94.4rem;
+    padding-inline: 3.2rem;
+    margin-inline: auto;
+    @include media(lg) {
+      row-gap: 5.6rem;
+      align-items: center;
+      max-width: 88rem;
+      padding-inline: 0;
+    }
+  }
+
+  .learn-about__block {
+    display: flex;
+    gap: 5.6rem;
+    @include media(lg) {
+      max-width: 70rem;
+    }
+
+    &.learn-about__block--column {
+      flex-direction: column;
+      .learn-about__img {
+        width: 100%;
+        max-width: 88rem;
+        img {
+          aspect-ratio: 880/320;
+          object-fit: cover;
+        }
+      }
+    }
+
+    &.learn-about__block--row {
+      flex-direction: row;
+      align-items: center;
+      @include media(lg) {
+        flex-direction: column;
+      }
+      .learn-about__img {
+        width: 100%;
+        max-width: 44rem;
+        @include media(lg) {
+          max-width: none;
+        }
+        img {
+          aspect-ratio: 1/1;
+          object-fit: cover;
+        }
+      }
+    }
+
+    &.learn-about__block--row-reverse {
+      flex-direction: row-reverse;
+      align-items: center;
+      @include media(lg) {
+        flex-direction: column;
+      }
+      .learn-about__img {
+        width: 100%;
+        max-width: 44rem;
+        @include media(lg) {
+          max-width: none;
+        }
+        img {
+          aspect-ratio: 1/1;
+          object-fit: cover;
+        }
+      }
+    }
+
+    &.learn-about__block--sp-column-reverse {
+      @include media(lg) {
+        flex-direction: column-reverse;
+      }
+    }
+
+    &.learn-about__block--gap-32 {
+      gap: 3.2rem;
+    }
+  }
+  .learn-about__img {
+    flex-shrink: 0;
+    @include media(lg) {
+      &.learn-about__img--sp-aspect-375-320 {
+        img {
+          aspect-ratio: 375/320 !important;
+        }
+      }
+    }
+  }
+  .learn-about__text {
+    @include media(lg) {
+      padding-inline: 2.4rem;
+    }
+  }
+}

@@ -1,0 +1,84 @@
+@use "../mixins/mixins" as *;
+.product-archive {
+  padding-block: 11rem;
+  @include media(md) {
+    padding-block: 5.6rem 8.8rem;
+  }
+  .product-archive__inner {
+    max-width: 111.2rem;
+    padding-inline: 3.2rem;
+    margin-inline: auto;
+    @include media(md) {
+      max-width: 109.6rem;
+      padding-inline: 2.4rem;
+    }
+  }
+
+  .product-archive__heading {
+    font-size: 2.6rem;
+  }
+
+  .product-archive__description {
+    margin-top: 2rem;
+  }
+
+  .product-archive__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5.6rem;
+    margin-block-start: 5.6rem;
+    @include media(md) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4.2rem 1.85rem;
+      margin-block-start: 3.2rem;
+    }
+  }
+}
+
+.product-about {
+  padding-block: 8.8rem 18rem;
+  @include media(md) {
+    padding-block: 5.6rem 8.8rem;
+  }
+
+  .product-about__inner {
+    max-width: 94.4rem;
+    padding-inline: 3.2rem;
+    margin-inline: auto;
+    @include media(md) {
+      max-width: 92.8rem;
+      padding-inline: 2.4rem;
+    }
+  }
+
+  .product-about__heading {
+    font-size: 2.8rem;
+    text-align: center;
+  }
+
+  .product-about__body {
+    display: flex;
+    flex-direction: column;
+    row-gap: 8.8rem;
+    margin-block-start: 5.6rem;
+    @include media(lg) {
+      row-gap: 5.6rem;
+      align-items: center;
+      margin-block-start: 3.2rem;
+    }
+  }
+  .product-about__button {
+    margin-block-start: 6.6rem;
+    margin-inline: auto;
+    @include media(md) {
+      margin-block-start: 3.2rem;
+    }
+  }
+
+  /*wordpressの見出し*/
+  h3.wp-block-heading {
+    margin-block: 2rem;
+    font-size: 2rem;
+    font-weight: bold;
+  }
+}

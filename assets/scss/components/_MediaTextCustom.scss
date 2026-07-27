@@ -1,0 +1,57 @@
+@use "../mixins/mixins" as *;
+.media-text-custom {
+  display: flex;
+  gap: 5.6rem;
+  align-items: center;
+  @include media(lg) {
+    max-width: 70rem;
+    margin-inline: -2.4rem; // 全体を広げる
+  }
+
+  &.layout-left {
+    flex-direction: row;
+    @include media(lg) {
+      flex-direction: column;
+    }
+  }
+
+  &.layout-right {
+    flex-direction: row-reverse;
+    @include media(lg) {
+      flex-direction: column;
+    }
+  }
+
+  &.layout-top {
+    flex-direction: column;
+  }
+
+  .media-text-custom__image {
+    width: 100%;
+    max-width: 44rem;
+    @include media(lg) {
+      max-width: none;
+    }
+  }
+
+  picture {
+    display: block;
+    width: 100%;
+  }
+
+  img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  p {
+    flex: 1;
+    @include media(md) {
+      padding-inline: 2.4rem;
+    }
+  }
+}

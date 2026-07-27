@@ -1,0 +1,174 @@
+@use "../mixins/mixins" as *;
+.contact {
+  padding-block: 15rem 18rem;
+  @include media(md) {
+    padding-block: 5.6rem 8.8rem;
+  }
+
+  .contact__inner {
+    max-width: 94.4rem;
+    padding-inline: 3.2rem;
+    margin-inline: auto;
+    @include media(md) {
+      max-width: 92.8rem;
+      padding-inline: 2.4rem;
+    }
+  }
+
+  .contact__heading {
+    margin-inline: auto;
+    text-align: center;
+    @include media(md) {
+      font-size: 2.8rem;
+    }
+  }
+
+  .contact__body {
+    max-width: 72rem;
+    margin-block-start: 5.6rem;
+    margin-inline: auto;
+    &.contact__body--wide {
+      max-width: 100%;
+    }
+  }
+
+  .contact__item {
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.8rem;
+    margin-block-end: 4rem;
+    &.last-child {
+      margin-block-end: 3rem;
+      @include media(md) {
+        margin-block-end: 4rem;
+      }
+    }
+  }
+
+  .contact__label {
+    display: flex;
+    column-gap: 0.8rem;
+    align-items: center;
+    height: 1.8rem;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--color-brown-800);
+    letter-spacing: 0;
+  }
+
+  .contact__required {
+    height: 1.8rem;
+    padding: 0.2rem 1rem;
+    font-size: 1.2rem;
+    color: var(--color-white);
+    background-color: var(--color-brown-550);
+  }
+
+  .contact__any {
+    height: 1.8rem;
+    padding: 0.2rem 1rem;
+    font-size: 1.2rem;
+    color: var(--color-brown-550);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-brown-550);
+  }
+
+  .contact__input {
+    width: 100%;
+    padding: 0.8rem 1.6rem;
+    font-size: 1.6rem;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-gray-500);
+  }
+
+  .contact__textarea {
+    width: 100%;
+    height: auto;
+    max-height: 18rem;
+    padding: 0.5rem 1.5rem;
+    font-size: 1.6rem;
+    resize: vertical;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-gray-500);
+  }
+
+  .contact__privacy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    margin-block-end: 4rem;
+    font-size: 1.6rem;
+    letter-spacing: 0;
+
+    // ====== リンクスタイル ======
+    a {
+      display: inline;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-decoration-style: solid;
+      text-decoration-color: var(--color-gray-500);
+      text-underline-offset: 2px;
+      transition: all 0.3s;
+      @media (any-hover: hover) {
+        &:hover {
+          opacity: 0.6;
+        }
+      }
+    }
+
+    // ====== チェックボックス本体（非表示） ======
+    input[type="checkbox"] {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .wpcf7-list-item {
+      margin: 0;
+    }
+
+    // ====== ラベル全体 ======
+    .wpcf7-list-item label {
+      position: relative;
+      display: inline-flex;
+      gap: 0.8rem;
+      align-items: center;
+      min-height: 2.4rem;
+      padding-left: 3.6rem;
+      cursor: pointer;
+    }
+
+    // ====== 枠の見た目 ======
+    .wpcf7-list-item-label::before {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 2.4rem;
+      height: 2.4rem;
+      content: "";
+      background-color: var(--color-white);
+      border: 1px solid var(--color-gray-500);
+      transform: translateY(-50%);
+    }
+
+    // ====== チェックが入った状態 ======
+    input[type="checkbox"]:checked + .wpcf7-list-item-label::before {
+      background-image: url("../images/public/checkIcon.svg");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 1.5rem;
+    }
+  }
+
+  .contact__submit {
+    display: block;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .contact-thanks__button {
+    margin-block-start: 5.6rem;
+    margin-inline: auto;
+  }
+}

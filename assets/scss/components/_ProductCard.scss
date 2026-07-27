@@ -1,0 +1,127 @@
+@use "../mixins/mixins" as *;
+.product-card {
+  max-width: 31.2rem;
+  .product-card__link {
+    display: flex;
+    flex-direction: column;
+    row-gap: 1.6rem;
+    height: 100%;
+    transition: all 0.3s;
+    @include media(md) {
+      row-gap: 1rem;
+      max-width: 15rem;
+    }
+    @media (any-hover: hover) {
+      &:hover {
+        .product-card__img img {
+          transform: scale(1.1);
+        }
+        .product-card__title {
+          opacity: 0.6;
+        }
+
+        .product-card__preserve {
+          opacity: 0.6;
+        }
+
+        .product-card__description {
+          opacity: 0.6;
+        }
+
+        .product-card__btn {
+          color: var(--color-white);
+          background-color: var(--color-brown-550);
+          path {
+            stroke: var(--color-white);
+          }
+        }
+      }
+    }
+  }
+
+  .product-card__img {
+    max-width: 31.2rem;
+    aspect-ratio: 312/206;
+    overflow: hidden;
+    img {
+      transition: all 0.3s;
+    }
+  }
+
+  .product-card__preserve {
+    display: flex;
+    gap: 1.6rem;
+    transition: all 0.3s;
+  }
+
+  .product-card__preserve-method {
+    padding-inline: 1.2rem;
+    border-style: solid;
+    border-width: 1px;
+
+    &.product-card__preserve-method--room-temperature {
+      color: var(--color-black-900);
+      border-color: var(--color-black-900);
+    }
+
+    &.product-card__preserve-method--frozen {
+      color: var(--color-blue-100);
+      border-color: var(--color-blue-100);
+    }
+  }
+
+  .product-card__title {
+    font-size: 1.8rem;
+    font-weight: 400;
+    // line-height: 1;
+    line-height: 1.8;
+    transition: all 0.3s;
+    @include media(md) {
+      font-size: 1.6rem;
+      line-height: 1.6;
+    }
+  }
+
+  .product-card__description {
+    @include media(md) {
+      display: -webkit-box;
+      // overflow: hidden; /* はみ出しを隠す */
+      // text-overflow: ellipsis; /* 一応入れておく */
+      // -webkit-line-clamp: 2; /* 最大2行まで表示 */
+      font-size: 1.4rem;
+      font-weight: 400;
+      line-height: 2;
+      -webkit-box-orient: vertical; /* 縦方向に並べる */
+      transition: all 0.3s;
+    }
+  }
+
+  .product-card__btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: min-content;
+    min-width: 15.2rem;
+    height: 3.5rem;
+    padding-block: 0.2rem;
+    padding-inline: 2rem 1.2rem;
+    margin-block-start: auto;
+    margin-inline-start: auto;
+    color: var(--color-brown-550);
+    border: 1px solid var(--color-brown-550);
+    border-radius: 3.2rem;
+    transition: all 0.3s;
+    @include media(md) {
+      height: 2.9rem;
+      padding-inline: 2rem 1.1rem;
+      // margin-block-start: 0;
+      margin-inline: auto;
+      font-size: 1.3rem;
+    }
+    .product-card__btn-icon {
+      display: block;
+      width: 0.4rem;
+      height: 0.8rem;
+    }
+  }
+}

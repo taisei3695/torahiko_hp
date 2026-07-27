@@ -1,0 +1,62 @@
+@use "../mixins/mixins" as *;
+.news-list-item {
+  border-block-end: 1px solid var(--color-brown-400);
+  .news-list-item__link {
+    display: flex;
+    gap: 3.2rem;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 3.2rem 3.1rem;
+    padding-inline: 1rem;
+    transition: all 0.3s;
+    @media (any-hover: hover) {
+      &:hover {
+        background: rgba($color: #efeae2, $alpha: 0.5);
+        .news-list-item__icon {
+          transform: translateX(5%);
+        }
+      }
+    }
+    @include media(md) {
+      gap: 1.6rem;
+      padding-block: 1.6rem;
+    }
+  }
+
+  .news-list-item__info {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 2.9rem;
+    align-items: center;
+    @include media(md) {
+      row-gap: 1rem;
+    }
+  }
+
+  .news-list-item__time {
+    font-size: 1.4rem;
+    @include media(md) {
+      row-gap: 1.2rem;
+    }
+  }
+
+  .news-list-item__title {
+    display: -webkit-box;
+    overflow: hidden; /* はみ出しを隠す */
+    text-overflow: ellipsis; /* 一応入れておく */
+    -webkit-line-clamp: 2; /* 最大2行まで表示 */
+    font-size: 1.2rem;
+    -webkit-box-orient: vertical; /* 縦方向に並べる */
+  }
+
+  .news-list-item__icon {
+    flex-shrink: 0;
+    width: 4.6rem;
+    height: 4.6rem;
+    transition: all 0.3s;
+    @include media(md) {
+      width: 3.2rem;
+      height: 3.2rem;
+    }
+  }
+}

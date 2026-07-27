@@ -1,0 +1,128 @@
+@use "../mixins/mixins" as *;
+
+.product-guide-about {
+  padding-block: 14rem;
+  @include media(md) {
+    padding-block: 8.8rem;
+  }
+
+  .product-guide-about__inner {
+    max-width: 116.4rem;
+    padding-inline: 3.2rem;
+    margin-inline: auto;
+    @include media(md) {
+      max-width: 114.8rem;
+      padding-inline: 2.4rem;
+    }
+  }
+
+  .product-guide-about__header {
+    font-size: 2.6rem;
+  }
+  .product-guide-about__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5.6rem;
+    margin-block-start: 3.2rem;
+    @include media(md) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5.575rem 2.95rem;
+    }
+  }
+
+  .product-guide-about__list-item {
+    max-width: 33rem;
+    // max-height: 71.8rem;
+    .product-card__img {
+      max-width: 33rem;
+      // height: 100%;
+      aspect-ratio: 330 / 206;
+      @include media(md) {
+        aspect-ratio: 150 / 99;
+      }
+      overflow: hidden;
+      img {
+        width: 100%;
+        aspect-ratio: 330 / 206;
+        @include media(md) {
+          aspect-ratio: 150 / 99;
+        }
+      }
+    }
+
+    .product-card__link {
+      max-width: 33rem;
+      height: 100%;
+      @include media(md) {
+        max-width: 15rem;
+      }
+    }
+
+    // .product-card__btn {
+    //   margin-block-start: 22rem;
+    //   @include media(md) {
+    //     margin-block-start: 0.7rem;
+    //   }
+    // }
+    // &:last-of-type {
+    //   .product-card__btn {
+    //     margin-block-start: 4.7rem;
+    //     @include media(md) {
+    //       margin-block-start: 0.7rem;
+    //     }
+    //   }
+    // }
+
+    // &:nth-last-of-type(2) {
+    //   .product-card__btn {
+    //     margin-block-start: 4.7rem;
+    //     @include media(md) {
+    //       margin-block-start: 0.7rem;
+    //     }
+    //   }
+    // }
+  }
+}
+
+.product-guide-limited {
+  padding-block: 10rem 18rem;
+  @include media(md) {
+    padding-block: 7.8rem;
+  }
+  .product-guide-limited__inner {
+    max-width: 129.9rem;
+    padding-inline: 3.2rem;
+    margin-inline: auto;
+    @include media(md) {
+      padding-inline: 2.4rem;
+    }
+  }
+
+  .product-guide-limited__body {
+    display: flex;
+    justify-content: space-between;
+    padding-inline: 6.95rem;
+    @include media(lg) {
+      padding-inline: 0;
+    }
+    @include media(md) {
+      flex-direction: column;
+      gap: 3.2rem;
+      max-width: 114.8rem;
+    }
+  }
+
+  .product-guide-limited__description {
+    width: 100%;
+    max-width: 50rem;
+  }
+
+  .product-guide-limited__slider {
+    margin-block-start: 12rem;
+    margin-inline: auto;
+
+    @include media(md) {
+      margin-block-start: 5.6rem;
+    }
+  }
+}

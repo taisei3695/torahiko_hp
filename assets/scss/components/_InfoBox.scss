@@ -1,0 +1,28 @@
+@use "../mixins/mixins" as *;
+.info-box {
+  display: flex;
+  gap: 1.8rem;
+  align-items: center;
+  justify-content: center;
+  width: min-content;
+  // width: 100%;
+  // min-width: 20.9rem;
+  // max-width: 20.9rem;
+  padding: 0.6rem 2.4rem;
+  border: 1px solid var(--color-brown-600);
+  @include media(md) {
+    gap: 1rem;
+    padding: 0.3rem 0.8rem;
+  }
+
+  .info-box__text {
+    font-size: 1.3rem;
+    line-height: 1;
+    color: var(--color-brown-600);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    @include media(md) {
+      font-size: 1.2rem;
+    }
+  }
+}

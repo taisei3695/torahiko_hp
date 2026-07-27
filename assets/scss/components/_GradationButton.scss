@@ -1,0 +1,41 @@
+@use "../mixins/mixins" as *;
+.gr-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min-content;
+  min-width: 28rem;
+  height: 5.1rem;
+  background: var(--linear-brown);
+  background-size: 100% 100%;
+  border-radius: 10rem;
+  box-shadow: 0 0.4rem 10rem 0 rgba($color: var(--color-black), $alpha: 0.5);
+  transition: all 0.3s ease;
+  @media (any-hover: hover) {
+    &:hover {
+      background-size: 200% 100%;
+    }
+  }
+  @include media(md) {
+    height: 4.3rem;
+  }
+
+  &::after {
+    position: absolute;
+    top: 50%;
+    right: 1.1rem;
+    width: 0.5rem;
+    height: 0.8rem;
+    content: "";
+    background-image: url("../images/public/leftPointingWhiteArrow.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    transform: translateY(-50%);
+  }
+}
+
+.gr-btn-text {
+  color: var(--color-white);
+}

@@ -1,0 +1,421 @@
+@use "../mixins/mixins" as *;
+.top-fv-slider {
+  position: relative;
+  z-index: 0;
+
+  .top-fv__heading {
+    position: absolute;
+    top: 25%;
+    left: 2rem;
+    z-index: 2;
+    font-size: 3.2rem;
+    color: var(--color-brown-800);
+  }
+
+  .swiper-slide {
+    width: 100%;
+    height: 100vh;
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      // @include media(md) {
+      //   aspect-ratio: 375/560;
+      // }
+    }
+  }
+  .swiper-pagination {
+    @include media(md) {
+      padding-block-end: 2rem;
+    }
+  }
+  // ドット
+  .swiper-pagination-bullet {
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-brown-550);
+    opacity: 1;
+    transition: all 0.3s ease;
+  }
+
+  /* アクティブなドット */
+  .swiper-pagination-bullet-active {
+    background-color: var(--color-brown-550);
+    opacity: 1;
+  }
+}
+
+.top-bg-paper {
+  background-color: var(--color-white);
+  background-image: url("../images/public/bgPaper.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+// 季節限定商品セクション
+.top-limited-time {
+  .top-limited-time__inner {
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-end;
+    // max-width: 136.6rem;
+    padding-block: 18rem 10rem;
+    padding-inline-start: 7.2rem;
+    padding-inline-end: clamp(0rem, (100vw - 150rem) / 2, 100%);
+    @include media(xl) {
+      flex-direction: column-reverse;
+      align-items: center;
+      justify-content: center;
+      padding-block: 5.6rem;
+      padding-inline: 2.4rem;
+      margin-inline: auto;
+    }
+  }
+
+  .top-limited-time__content {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    padding-inline: 6.1vw 13.75vw;
+    background-image: url("../images/public/bgPaperYallow.png");
+    @include media(xl) {
+      width: 100%;
+      max-width: 70rem;
+      padding-block: 3.2rem;
+      padding-inline: 2.4rem;
+      border-radius: 0 0 1rem 1rem;
+    }
+    &::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      background-image: url("../images/public/bgPaper.jpg");
+      background-position: center;
+      background-size: cover;
+      //   opacity: 0.2;
+    }
+  }
+
+  .top-limited-time__body {
+    width: 100%;
+    min-width: 38rem;
+    max-width: 38rem;
+    @include media(xl) {
+      min-width: 0;
+      max-width: 100%;
+    }
+  }
+
+  .top-limited-time__info {
+    margin-block-end: 4.8rem;
+    @include media(xl) {
+      margin-block-end: 3.2rem;
+    }
+  }
+
+  .top-limited-time__heading {
+    margin-block-start: 1rem;
+  }
+
+  .top-limited-time__description {
+    margin-block-start: 3.2rem;
+    font-weight: 300;
+  }
+
+  .top-limited-time__img {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    max-width: 70rem;
+    height: revert-layer;
+    overflow: hidden;
+    img {
+      height: 100%;
+      aspect-ratio: 700/502;
+      object-fit: cover;
+      object-position: center;
+    }
+    @include media(xl) {
+      border-radius: 1rem 1rem 0 0;
+    }
+  }
+}
+
+// あんこセクション
+.top-anko {
+  .top-anko__inner {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: flex-end;
+    padding-block: 10rem 16rem;
+    padding-inline-start: clamp(0rem, (100vw - 150rem) / 2, 100%);
+    padding-inline-end: 7.2rem;
+    @include media(xl) {
+      flex-direction: column-reverse;
+      align-items: center;
+      justify-content: center;
+      padding-block: 3.2rem 8.8rem;
+      padding-inline: 0;
+      margin-inline: auto;
+    }
+  }
+
+  .top-anko__content {
+    display: flex;
+    align-items: center;
+    padding-inline: 12rem;
+    @include media(xl) {
+      max-width: 74.8rem;
+      padding-block: 4.8rem 0;
+      padding-inline: 2.4rem;
+    }
+  }
+
+  .top-ankoe__body {
+    width: 100%;
+    min-width: 38rem;
+    max-width: 38rem;
+    @include media(xl) {
+      min-width: 0;
+      max-width: 100%;
+    }
+  }
+
+  .top-anko__info {
+    margin-block-end: 4.8rem;
+  }
+
+  .top-anko__description {
+    margin-block-start: 3.2rem;
+    font-weight: 300;
+  }
+
+  .top-anko__img {
+    box-sizing: border-box;
+    display: block;
+    flex-shrink: 1;
+    width: 100%;
+    max-width: 74.4rem;
+    height: auto;
+    object-fit: cover;
+    object-position: center;
+    @include media(xl) {
+      max-width: 70rem;
+    }
+  }
+
+  .top-anko__button {
+    @include media(xl) {
+      margin-inline: auto;
+    }
+  }
+}
+
+// ショップ,商品のセクション
+.top-shop {
+  .top-shop__img {
+    width: 100%;
+    height: auto;
+  }
+
+  .top-shop__inner {
+    max-width: 129.9rem;
+    padding-block: 13rem 12rem;
+    padding-inline: 3.2rem;
+    margin-inline: auto;
+    @include media(md) {
+      padding-block: 8.8rem;
+      padding-inline: 2.4rem;
+    }
+  }
+
+  .top-shop__heading {
+    padding-inline: 6.95rem;
+    @include media(lg) {
+      padding-inline: 0;
+    }
+    @include media(md) {
+      max-width: 114.8rem;
+    }
+  }
+
+  .top-shop__top {
+    margin-block-end: 10rem;
+    margin-inline: auto;
+  }
+
+  .top-shop__bottom {
+    margin-block-end: 10rem;
+    margin-inline: auto;
+  }
+  .top-shop__slider-block {
+    margin-block-start: 4rem;
+  }
+  .top-shop__button {
+    margin-inline: auto;
+  }
+}
+
+// ニュースセクション
+.top-news {
+  padding-block: 10rem;
+  background-image: url("../images/public/bgMandala.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  @include media(md) {
+    padding-block: 8.8rem;
+  }
+  .top-news__inner {
+    max-width: 116.4rem;
+    padding-inline: 3.2rem;
+    margin-inline: auto;
+    @include media(md) {
+      max-width: 114.8rem;
+      padding-inline: 2.4rem;
+    }
+  }
+  .top-news__list {
+    margin-block: 2.4rem 4rem;
+  }
+  .top-news__button {
+    margin-inline: auto;
+  }
+}
+
+// 商品についてセクション
+.top-product {
+  position: relative;
+  padding-block: 14rem;
+  @include media(md) {
+    padding-block: 8.8rem 7.3rem;
+  }
+
+  .top-product__inner {
+    max-width: 111.2rem;
+    padding-inline: 3.2rem;
+    margin-inline: auto;
+    @include media(md) {
+      max-width: 109.6rem;
+      padding-inline: 2.4rem;
+    }
+  }
+
+  .top-product__heading {
+    font-size: 2.6rem;
+  }
+
+  .top-product__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5.6rem;
+    margin-block-start: 3.2rem;
+    @include media(md) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4.2rem 1rem;
+    }
+  }
+
+  .top-product__item {
+    background-color: rgba($color: #fff, $alpha: 0.6);
+  }
+
+  .top-product-decoration {
+    position: absolute;
+    right: 2rem;
+    bottom: 8.2rem;
+    z-index: -1;
+    width: 22.7vw;
+    max-width: 31.7rem;
+    aspect-ratio: 317/268;
+    @include media(md) {
+      display: none;
+    }
+  }
+}
+
+// 虎彦についてセクション
+.top-about-as {
+  .top-about-as__inner {
+    display: flex;
+    gap: 3.2rem;
+    align-items: flex-end;
+    justify-content: space-between;
+    max-width: 116.4rem;
+    padding-block: 5.6rem 18rem;
+    padding-inline: 3.2rem;
+    margin-inline: auto;
+    @include media(md) {
+      flex-direction: column;
+      gap: 4.8rem;
+      align-items: center;
+      max-width: 114.8rem;
+      padding-block: 3.2rem 10rem;
+      padding-inline: 2.4rem;
+    }
+  }
+  .top-about-as__body {
+    width: 100%;
+    max-width: 56rem;
+  }
+
+  .top-about-as__description {
+    margin-block-start: 4rem;
+    @include media(md) {
+      margin-block-start: 3.2rem;
+    }
+  }
+}
+
+// イベントセクション
+.top-event {
+  position: relative;
+  z-index: 0;
+  padding-block: 10rem 15rem;
+  background-image: url("../images/public/bgPaper.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  @include media(md) {
+    padding-block: 8.8rem;
+  }
+
+  .top-event__inner {
+    display: flex;
+    flex-direction: column;
+    row-gap: 5.6rem;
+    align-items: center;
+    max-width: 100.3rem;
+    padding-inline: 3.2rem;
+    margin-inline: auto;
+    @include media(md) {
+      row-gap: 3.2rem;
+      max-width: 98.7rem;
+      padding-inline: 2.4rem;
+    }
+  }
+
+  .top-event__heading {
+    font-size: 2.6rem;
+  }
+
+  .top-event-decoration {
+    position: absolute;
+    right: 0;
+    bottom: -4rem;
+    z-index: -1;
+    width: 28vw;
+    min-width: 18.4589rem;
+    height: auto;
+    @include media(lg) {
+      right: 1.459rem;
+      bottom: -4.4rem;
+    }
+  }
+}

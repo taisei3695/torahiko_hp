@@ -1,0 +1,52 @@
+@use "../mixins/mixins" as *;
+.bor-btn {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  //   width: min-content;
+  max-width: 56rem;
+  padding-block: 1.4rem;
+  background: var(--color-white);
+  border: 1px solid var(--color-brown-600);
+  transition: all 0.3s ease;
+  @media (any-hover: hover) {
+    &:hover {
+      background-color: var(--color-brown-600);
+      .bor-btn-text {
+        color: var(--color-white);
+      }
+      .bor-btn__icon path {
+        stroke: var(--color-white);
+      }
+    }
+  }
+  @include media(md) {
+    padding-block: 1rem;
+  }
+
+  .bor-btn__icon {
+    position: absolute;
+    top: 50%;
+    right: 2rem;
+    width: 0.6rem;
+    height: 1.2rem;
+    content: "";
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    transform: translateY(-50%);
+    @include media(md) {
+      right: 1.8rem;
+    }
+  }
+}
+
+.bor-btn-text {
+  font-size: 2.4rem;
+  color: var(--color-brown-600);
+  @include media(md) {
+    font-size: 1.8rem;
+  }
+}

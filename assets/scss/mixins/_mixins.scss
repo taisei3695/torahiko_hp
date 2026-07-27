@@ -1,0 +1,18 @@
+@use "sass:map";
+
+//-------------------------
+// メディアクエリ
+//-------------------------
+$breakpoints: (
+  "xs": "screen and (max-width: 320px)",
+  "sm": "screen and (max-width: 576px)",
+  "md": "screen and (max-width: 768px)",
+  "lg": "screen and (max-width: 992px)",
+  "xl": "screen and (max-width: 1200px)",
+  "xxl": "screen and (max-width: 1391px)",
+) !default;
+@mixin media($breakpoint) {
+  @media #{map.get($breakpoints, $breakpoint)} {
+    @content;
+  }
+}
